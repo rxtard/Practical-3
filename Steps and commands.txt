@@ -1,0 +1,24 @@
+Step 1: Open Telegram Application in Mobile Phone.
+Step 2: Search “botfather”.
+Step 3: type “/start” in chat.
+Step 4: Again type “/newbot” to create you account.
+Step 5: You will get option to choose a name for your bot. Enter your name_bot.
+Step 6: After creating your bot you will get your API bot token.
+8050749118:AAFzQfBUcMfFtsQLKZC3r6dyPyolot8nrWk 
+Step 7: Go to your Raspberry pi  Open command prompt and type this commands.
+Command: sudo apt install python3-pip
+Command: sudo apt install python3-venv
+Command: python3 -m venv myenv
+Command:  source myenv/bin/activate 
+Command:  pip install telepot
+Command:  pip install RPi.GPIO
+Command:  git clone https://github.com/salmanfarisvp/TelegramBot.git
+Command: cd TelegramBot
+Open the Python file
+Command: nano telegrambot.py
+Insert the  token number that received in telegram find the line  bot=telepot.Bot('YOUR_TOKEN_HERE')
+Replace it with  bot = telepot.Bot('8050749118:AAFzQfBUcMfFtsQLKZC3r6dyPyolot8nrWk')
+Then save the file with ctrl+s and exit the code ctrl+x.
+Step 8: Run this code
+Command: python3 telegrambot.py
+Step 9: Type “on” and “off” in your telegram app to turn on and turn off your led.
