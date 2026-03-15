@@ -1,3 +1,5 @@
+PRACTICAL NO: 03
+AIM: Controlling Raspberry pi with Telegram Bot.
 Step 1: Open Telegram Application in Mobile Phone.
 Step 2: Search “botfather”.
 Step 3: type “/start” in chat.
@@ -9,16 +11,62 @@ Step 7: Go to your Raspberry pi  Open command prompt and type this commands.
 Command: sudo apt install python3-pip
 Command: sudo apt install python3-venv
 Command: python3 -m venv myenv
-Command:  source myenv/bin/activate 
-Command:  pip install telepot
-Command:  pip install RPi.GPIO
-Command:  git clone https://github.com/salmanfarisvp/TelegramBot.git
+Command: source myenv/bin/activate 
+Command: pip install telepot
+Command: pip install RPi.GPIO
+Command: git clone https://github.com/salmanfarisvp/TelegramBot.git
 Command: cd TelegramBot
 Open the Python file
 Command: nano telegrambot.py
-Insert the  token number that received in telegram find the line  bot=telepot.Bot('YOUR_TOKEN_HERE')
+Insert the  token number that received in telegram find the line:
+bot=telepot.Bot('YOUR_TOKEN_HERE')
 Replace it with  bot = telepot.Bot('8050749118:AAFzQfBUcMfFtsQLKZC3r6dyPyolot8nrWk')
 Then save the file with ctrl+s and exit the code ctrl+x.
+
+Code:
+#coder :- Salman Faris
+import sys
+import time
+import telepot
+import RPi.GPIO as GPIO
+#LED
+def on(pin):
+        GPIO.output(pin,GPIO.HIGH)
+        return
+def off(pin):
+        GPIO.output(pin,GPIO.LOW)
+        return
+# to use Raspberry Pi board pin numbers
+GPIO.setmode(GPIO.BOARD)
+# set up GPIO output channel
+GPIO.setup(11, GPIO.OUT)		# (Long leg = Pin 11 and short leg = Pin 30)
+
+def handle(msg):
+    chat_id = msg['chat']['id']
+    command = msg['text']
+    print('Got command: %s' % command)
+    if command == 'on':
+       bot.sendMessage(chat_id, on(11))
+    elif command =='off':
+       bot.sendMessage(chat_id, off(11))
+
+bot = telepot.Bot('Bot Token')
+bot.message_loop(handle)
+print('I am listening...')
+while 1:
+    try:
+        time.sleep(10)
+    
+    except KeyboardInterrupt:
+        print('\n Program interrupted')
+        GPIO.cleanup()
+        exit()
+    
+    except:
+        print('Other error or exception occured!')
+        GPIO.cleanup()
+ 
 Step 8: Run this code
 Command: python3 telegrambot.py
+ 
 Step 9: Type “on” and “off” in your telegram app to turn on and turn off your led.
